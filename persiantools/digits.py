@@ -69,10 +69,7 @@ def en_to_fa(string: str) -> str:
     >>> print(converted)
     ۰۱۲۳۴۵۶۷۸۹
     """
-    if not isinstance(string, str):
-        raise TypeError("Input must be a string")
-
-    return string.translate(EN_TO_FA_MAP)
+    pass
 
 
 def ar_to_fa(string: str) -> str:
@@ -94,10 +91,7 @@ def ar_to_fa(string: str) -> str:
     >>> print(converted)
     ۰۱۲۳۴۵۶۷۸۹
     """
-    if not isinstance(string, str):
-        raise TypeError("Input must be a string")
-
-    return string.translate(AR_TO_FA_MAP)
+    pass
 
 
 def fa_to_en(string: str) -> str:
@@ -119,10 +113,7 @@ def fa_to_en(string: str) -> str:
     >>> print(converted)
     0123456789
     """
-    if not isinstance(string, str):
-        raise TypeError("Input must be a string")
-
-    return string.translate(FA_TO_EN_MAP)
+    pass
 
 
 def fa_to_ar(string: str) -> str:
@@ -144,10 +135,7 @@ def fa_to_ar(string: str) -> str:
     >>> print(converted)
     ٠١٢٣٤٥٦٧٨٩
     """
-    if not isinstance(string, str):
-        raise TypeError("Input must be a string")
-
-    return string.translate(FA_TO_AR_MAP)
+    pass
 
 
 def _to_word(number: int, depth: bool) -> str:
@@ -210,25 +198,7 @@ def _floating_number_to_word(number: float, depth: bool) -> str:
     >>> print(_floating_number_to_word(123.456, False))
     یکصد و بیست و سه و چهارصد و پنجاه و شش هزارم
     """
-    left, right = str(abs(number)).split(".")
-    if len(right) > 14:
-        raise OutOfRangeException("You are allowed to use 14 digits for a floating point")
-
-    if right.strip("0"):
-        left_word = _to_word(int(left), False)
-        mantissa_index = len(right.rstrip("0")) - 1
-        if mantissa_index >= len(MANTISSA):
-            raise ValueError("Fractional part is too long")
-        result = (
-            f"{left_word + DELI if left_word != ZERO else ''}{_to_word(int(right), False)} {MANTISSA[mantissa_index]}"
-        )
-        if number < 0:
-            return NEGATIVE + result
-        return result
-    else:
-        if number < 0:
-            return NEGATIVE + _to_word(int(left), False)
-        return _to_word(int(left), False)
+    pass
 
 
 def to_word(number: Union[int, float]) -> str:
@@ -257,8 +227,4 @@ def to_word(number: Union[int, float]) -> str:
     >>> digits.to_word(123.456)
     'یکصد و بیست و سه و چهارصد و پنجاه و شش هزارم'
     """
-    if isinstance(number, int):
-        return _to_word(number, False)
-    elif isinstance(number, float):
-        return _floating_number_to_word(number, False)
-    raise TypeError("number must be digit")
+    pass

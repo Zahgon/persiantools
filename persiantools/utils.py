@@ -15,11 +15,4 @@ def replace(string: str, dictionary: dict[str, str]) -> str:
     Raises:
     TypeError: If the input string is not of type str.
     """
-    if not isinstance(string, str):
-        raise TypeError("Input must be of type str")
-
-    if not dictionary:
-        return string
-
-    pattern = re.compile("|".join(re.escape(key) for key in dictionary))
-    return pattern.sub(lambda x: dictionary[x.group()], string)
+    pass

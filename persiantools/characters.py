@@ -35,10 +35,7 @@ def ar_to_fa(string: str) -> str:
     Raises:
     TypeError: If the input string is not of type str.
     """
-    if not isinstance(string, str):
-        raise TypeError("Input must be of type str")
-
-    return AR_TO_FA_PATTERN.sub(lambda match: CHARACTER_MAP_AR_TO_FA[match.group(0)], string)
+    pass
 
 
 def fa_to_ar(string: str) -> str:
@@ -58,7 +55,4 @@ def fa_to_ar(string: str) -> str:
     Raises:
     TypeError: If the input string is not of type str.
     """
-    if not isinstance(string, str):
-        raise TypeError("Input must be of type str")
-
-    return FA_TO_AR_PATTERN.sub(lambda match: CHARACTER_MAP_FA_TO_AR[match.group(0)], string)
+    pass
